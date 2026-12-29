@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<title>SKYNEX | Manufacturing Intelligence Platform</title>
+<style>
+:root{--bg:#071426;--panel:#101f35;--panel2:#142740;--line:#263b55;--text:#edf4ff;--muted:#91a5bf;--cyan:#38c8e8;--blue:#5487ff;--green:#42d6a0;--amber:#ffbd59;--red:#ff6b79}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#071426,#0b1c31 55%,#071426);color:var(--text);font:14px Inter,Segoe UI,Arial,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+.sidebar{background:#09182b;border-right:1px solid var(--line);padding:22px 15px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;align-items:center;gap:11px;padding:5px 8px 24px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;color:#071426;font-size:21px;font-weight:900;box-shadow:0 8px 25px #38c8e833}.brand b{font-size:21px;letter-spacing:2px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.6px;margin-top:3px}
+.navtitle{color:#66809e;font-size:10px;font-weight:800;letter-spacing:1.5px;padding:15px 10px 7px}.nav{display:flex;align-items:center;gap:11px;padding:10px 11px;border-radius:9px;color:#a9bad0;margin:2px 0;cursor:pointer}.nav:hover,.nav.active{background:#18304b;color:white}.nav.active{box-shadow:inset 3px 0 var(--cyan)}.nav span:first-child{width:20px;text-align:center}.sidefoot{border-top:1px solid var(--line);margin-top:20px;padding:16px 8px;color:var(--muted);font-size:11px;line-height:1.6}
+.main{min-width:0}.topbar{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;background:#0a1a2dbb;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}.crumb{color:var(--muted);font-size:12px}.topright{display:flex;align-items:center;gap:13px}.pill{border:1px solid var(--line);padding:8px 12px;border-radius:20px;color:#b9c9dc;font-size:11px}.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#315a86,#38c8e8);display:grid;place-items:center;font-weight:800}
+.content{padding:28px 30px 50px;max-width:1600px;margin:auto}.welcome{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin-bottom:24px}.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:2px;font-weight:800}.welcome h1{font-size:28px;margin:7px 0 6px;letter-spacing:-.7px}.welcome p{margin:0;color:var(--muted)}.actions{display:flex;gap:9px}.btn{border:1px solid var(--line);background:#142740;color:#eaf3ff;padding:10px 14px;border-radius:9px;font-weight:650}.btn.primary{border:0;background:linear-gradient(100deg,#2ab9d9,#4b7eff);color:#041426}.btn:hover{filter:brightness(1.12)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:linear-gradient(145deg,#12243b,#0e1d31);border:1px solid var(--line);border-radius:14px;padding:17px;min-width:0}.metric{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.metric .ico{width:34px;height:34px;border-radius:10px;background:#1c3853;display:grid;place-items:center;font-size:17px}.value{font-size:27px;font-weight:750;margin:13px 0 5px}.trend{font-size:11px;color:var(--green)}.sub{font-size:11px;color:var(--muted)}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:27px 0 13px}.sectionhead h2{font-size:16px;margin:0}.sectionhead small{color:var(--muted)}
+.lower{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}.chartbox{height:205px;display:flex;align-items:end;gap:12px;padding:18px 8px 0}.barcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:end}.bar{width:70%;max-width:40px;border-radius:6px 6px 2px 2px;background:linear-gradient(0deg,#3476e8,#39c8e8);min-height:8px}.barcol small{color:var(--muted);font-size:10px}.legend{display:flex;gap:15px;color:var(--muted);font-size:10px;margin-top:10px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--cyan);margin-right:5px}
+.activity{display:flex;gap:11px;padding:12px 0;border-bottom:1px solid #22364e}.activity:last-child{border:0}.statusdot{width:8px;height:8px;border-radius:50%;margin-top:5px;background:var(--green);flex:none}.activity b{font-size:12px}.activity p{font-size:11px;color:var(--muted);margin:4px 0 0}.activity time{margin-left:auto;color:#7188a3;font-size:10px;white-space:nowrap}
+.modulegrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.module{background:#11243a;border:1px solid var(--line);border-radius:12px;padding:15px;cursor:pointer;transition:.18s}.module:hover{transform:translateY(-2px);border-color:#3b8cae;background:#16304a}.module .mi{font-size:20px;margin-bottom:11px}.module b{display:block;font-size:12px}.module small{display:block;color:var(--muted);font-size:10px;margin-top:5px;line-height:1.4}
+.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.panelhead h1{font-size:24px;margin:0}.panelhead p{color:var(--muted);margin:6px 0 0}.search{background:#0b1a2d;border:1px solid var(--line);border-radius:9px;color:white;padding:10px 12px;min-width:210px}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:13px 14px;border-bottom:1px solid #20344b;font-size:11px}th{color:#8fa7c2;background:#102139;font-size:10px;letter-spacing:.7px}td{color:#dce8f7}tr:last-child td{border:0}.badge{padding:4px 8px;border-radius:20px;font-size:10px;background:#173b3a;color:#6ce2b5}.badge.warn{background:#46351c;color:#ffc66c}.badge.red{background:#48232e;color:#ff8794}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field label{display:block;color:#9db0c7;font-size:11px;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;background:#091a2d;border:1px solid var(--line);border-radius:8px;padding:11px;color:#eff6ff;outline:none}.field textarea{min-height:85px;resize:vertical}.field.full{grid-column:1/-1}.empty{padding:42px;text-align:center;color:var(--muted)}
+.hidden{display:none!important}.toast{position:fixed;right:22px;bottom:22px;background:#163c3a;border:1px solid #287a69;color:#d9fff1;padding:13px 17px;border-radius:10px;display:none;z-index:20}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(2,1fr)}.modulegrid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.app{grid-template-columns:1fr}.sidebar{height:auto;position:relative;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:5px 5px 10px}.sidebar nav{display:flex;overflow:auto;gap:5px}.navtitle,.sidefoot{display:none}.nav{white-space:nowrap;padding:9px}.topbar{height:56px;padding:0 15px}.content{padding:20px 14px 35px}.welcome{align-items:flex-start;flex-direction:column}.welcome h1{font-size:23px}.actions{width:100%}.grid{gap:9px}.card{padding:12px}.value{font-size:22px}.lower{grid-template-columns:1fr}.modulegrid{grid-template-columns:repeat(2,1fr)}.panelhead{align-items:flex-start;flex-direction:column}.search{width:100%}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+
+.login-gate{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 20% 20%,#163b5a,#071426 55%);display:flex;align-items:center;justify-content:center;padding:20px}
+.login-box{width:min(440px,100%);background:#10243a;border:1px solid #2c4965;border-radius:18px;padding:28px;box-shadow:0 24px 80px #0008}
+.login-brand{display:flex;align-items:center;gap:12px;margin-bottom:24px}.login-brand .logo{width:48px;height:48px}
+.login-box h1{font-size:23px;margin:0 0 7px}.login-box p{color:#91a5bf;font-size:12px;line-height:1.6;margin:0 0 20px}
+.login-box label{display:block;color:#a9bad0;font-size:11px;margin:12px 0 6px}.login-box select,.login-box input{width:100%;background:#081a2d;border:1px solid #2a425c;border-radius:9px;padding:12px;color:white}
+.login-box button{width:100%;margin-top:18px}.login-error{color:#ff8794;font-size:11px;margin-top:10px;min-height:15px}
+.login-note{font-size:10px!important;margin-top:17px!important;border-top:1px solid #2a425c;padding-top:13px}
+.user-chip{display:flex;align-items:center;gap:8px;color:#b9c9dc;font-size:11px}.logout{border:1px solid #334b65;background:#132a43;color:#dce8f7;padding:7px 10px;border-radius:8px}
+.access-denied{padding:38px;text-align:center;color:#a9bad0}
+
+</style>
+</head>
+<body>
+
+<div class="login-gate" id="loginGate">
+ <div class="login-box">
+  <div class="login-brand"><div class="logo">S</div><div><b style="font-size:21px;letter-spacing:2px">SKYNEX</b><small style="display:block;color:#91a5bf;font-size:9px;letter-spacing:1.4px;margin-top:3px">SECURE DEPARTMENT ACCESS</small></div></div>
+  <h1>Sign in to your workspace</h1>
+  <p>Select your department and enter its demo credentials. Each department sees its own workspace in this prototype.</p>
+  <label for="loginDept">Department</label>
+  <select id="loginDept">
+   <option value="admin">Master Admin</option>
+   <option value="Quality Management (QMS)">Quality</option>
+   <option value="Production Planning & Control">Production</option>
+   <option value="Procurement & Purchase">Purchase</option>
+   <option value="Human Resources (HR)">HR</option>
+   <option value="Finance & Costing">Finance</option>
+   <option value="Maintenance & Reliability">Maintenance</option>
+   <option value="Inventory & Warehouse">Stores / Inventory</option>
+   <option value="Dispatch & Logistics">Dispatch</option>
+  </select>
+  <label for="loginUser">User ID</label><input id="loginUser" autocomplete="username" placeholder="Enter user ID">
+  <label for="loginPass">Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Enter password">
+  <button class="btn primary" onclick="doLogin()">Sign in securely</button>
+  <div class="login-error" id="loginError"></div>
+  <p class="login-note"><b>Prototype demo credentials</b><br>Admin: admin / admin123<br>Quality: quality / quality123 · Production: production / prod123<br>Purchase: purchase / purch123 · HR: hr / hr123<br>Finance: finance / fin123 · Maintenance: maintenance / maint123<br>Stores: stores / store123 · Dispatch: dispatch / disp123<br><br>Do not use these demo passwords for real company data. Production security requires server-side authentication and database permissions.</p>
+ </div>
+</div>
+
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">S</div><div><b>SKYNEX</b><small>MANUFACTURING INTELLIGENCE</small></div></div>
+ <div class="navtitle">WORKSPACE</div>
+ <nav>
+  <div class="nav active" data-page="overview"><span>▦</span> Overview</div>
+  <div class="nav" data-page="departments"><span>◫</span> All Departments</div>
+  <div class="nav" data-page="records"><span>▤</span> Digital Registers</div>
+  <div class="nav" data-page="analytics"><span>◒</span> Analytics & Reports</div>
+ </nav>
+ <div class="navtitle">MANAGEMENT</div>
+ <nav>
+  <div class="nav" data-page="ai"><span>✧</span> AI Co-Pilot</div>
+  <div class="nav" data-page="settings"><span>⚙</span> Company Settings</div>
+ </nav>
+ <div class="sidefoot">SKYNEX PLATFORM<br>One connected system for modern industry.<br><br>Prototype • Demo workspace</div>
+</aside>
+<main class="main">
+ <header class="topbar"><div class="crumb">SKYNEX / <span id="crumb">Overview</span></div><div class="topright"><span class="pill">● DEMO WORKSPACE</span><span class="user-chip" id="userChip">Not signed in</span><button class="logout" onclick="logout()">Log out</button><div class="avatar">S</div></div></header>
+ <div class="content">
+  <section id="overview">
+   <div class="welcome"><div><div class="eyebrow">MANUFACTURING COMMAND CENTRE</div><h1>Good day. Welcome to SKYNEX.</h1><p>One intelligent workspace to connect every part of your factory.</p></div><div class="actions"><button class="btn" onclick="showPage('departments')">Explore departments</button><button class="btn primary" onclick="showPage('records')">＋ New entry</button></div></div>
+   <div class="grid">
+    <div class="card"><div class="metric">Production output <span class="ico">⚙</span></div><div class="value">8,420</div><div class="trend">↑ 6.8% <span class="sub">vs previous period</span></div></div>
+    <div class="card"><div class="metric">Quality yield <span class="ico">✓</span></div><div class="value">98.4%</div><div class="trend">↑ 1.2% <span class="sub">first-pass yield</span></div></div>
+    <div class="card"><div class="metric">On-time delivery <span class="ico">⇢</span></div><div class="value">96.2%</div><div class="trend">↑ 2.4% <span class="sub">delivery performance</span></div></div>
+    <div class="card"><div class="metric">Open actions <span class="ico">◷</span></div><div class="value" id="openCount">24</div><div class="sub">Across all departments</div></div>
+   </div>
+   <div class="sectionhead"><h2>Factory performance</h2><small>Illustrative demo data · This month</small></div>
+   <div class="lower">
+    <div class="card"><div class="metric">Production trend <span class="sub">Units completed</span></div><div class="chartbox"><div class="barcol"><div class="bar" style="height:46%"></div><small>W1</small></div><div class="barcol"><div class="bar" style="height:62%"></div><small>W2</small></div><div class="barcol"><div class="bar" style="height:54%"></div><small>W3</small></div><div class="barcol"><div class="bar" style="height:78%"></div><small>W4</small></div><div class="barcol"><div class="bar" style="height:91%"></div><small>W5</small></div><div class="barcol"><div class="bar" style="height:84%"></div><small>W6</small></div></div><div class="legend"><span><i class="dot"></i>Output trend (sample)</span></div></div>
+    <div class="card"><div class="metric">Recent activity <span class="sub">Demo feed</span></div>
+     <div class="activity"><i class="statusdot"></i><div><b>Incoming inspection recorded</b><p>Material lot · RM-2408</p></div><time>09:42</time></div>
+     <div class="activity"><i class="statusdot" style="background:var(--amber)"></i><div><b>Corrective action assigned</b><p>8D · Customer complaint</p></div><time>09:18</time></div>
+     <div class="activity"><i class="statusdot" style="background:var(--cyan)"></i><div><b>Production order updated</b><p>Work centre · Line 02</p></div><time>08:56</time></div>
+     <div class="activity"><i class="statusdot"></i><div><b>Preventive maintenance closed</b><p>CNC machine · Asset 014</p></div><time>08:20</time></div>
+    </div>
+   </div>
+   <div class="sectionhead"><h2>Connected departments</h2><small>Explore the complete manufacturing lifecycle</small></div>
+   <div class="modulegrid" id="homeModules"></div>
+  </section>
+  <section id="departments" class="hidden"><div class="panelhead"><div><div class="eyebrow">CONNECTED OPERATIONS</div><h1>All Departments</h1><p>Integrated modules across the manufacturing value chain.</p></div><input class="search" id="moduleSearch" placeholder="Search departments…" oninput="renderModules()"></div><div class="modulegrid" id="allModules"></div></section>
+  <section id="moduleDetail" class="hidden"><div class="panelhead"><div><div class="eyebrow">DEPARTMENT WORKSPACE</div><h1 id="detailTitle">Department</h1><p id="detailDesc"></p></div><button class="btn" onclick="showPage('departments')">← All departments</button></div><div class="grid" id="detailStats"></div><div class="sectionhead"><h2>Quick actions & records</h2><small>Demo workspace</small></div><div class="card"><div class="formgrid"><div class="field"><label>Record / reference ID</label><input id="ref" placeholder="Enter reference ID"></div><div class="field"><label>Activity / record type</label><select id="rtype"><option>Daily update</option><option>Inspection</option><option>Issue / action</option><option>Approval</option><option>Review</option></select></div><div class="field full"><label>Description</label><textarea id="desc" placeholder="Enter details, observations or action required…"></textarea></div><div class="field"><label>Owner / responsible person</label><input id="owner" placeholder="Name or role"></div><div class="field"><label>Status</label><select id="status"><option>Open</option><option>In Progress</option><option>Completed</option><option>On Hold</option></select></div></div><br><button class="btn primary" onclick="saveRecord()">＋ Save department record</button></div><div class="sectionhead"><h2>Recent department records</h2><small>Saved on this device</small></div><div class="tablewrap"><table><thead><tr><th>DATE</th><th>REFERENCE</th><th>TYPE</th><th>DESCRIPTION</th><th>OWNER</th><th>STATUS</th></tr></thead><tbody id="detailRows"></tbody></table></div></section>
+  <section id="records" class="hidden"><div class="panelhead"><div><div class="eyebrow">DIGITAL FACTORY LOGBOOK</div><h1>Digital Registers</h1><p>Records entered in this browser across departments.</p></div><button class="btn" onclick="exportCSV()">↓ Export CSV</button></div><div class="tablewrap"><table><thead><tr><th>DATE</th><th>DEPARTMENT</th><th>REFERENCE</th><th>TYPE</th><th>DESCRIPTION</th><th>OWNER</th><th>STATUS</th></tr></thead><tbody id="recordsRows"></tbody></table></div></section>
+  <section id="analytics" class="hidden"><div class="eyebrow">BUSINESS INTELLIGENCE</div><h1>Analytics & Reports</h1><p class="sub">A unified view of operational performance. Sample figures are illustrative and are not connected to live factory data.</p><div class="grid" style="margin-top:20px"><div class="card"><div class="metric">Quality <span class="ico">✓</span></div><div class="value">98.4%</div><div class="sub">First-pass yield · sample</div></div><div class="card"><div class="metric">OEE <span class="ico">◉</span></div><div class="value">82.1%</div><div class="sub">Availability × Performance × Quality · sample</div></div><div class="card"><div class="metric">Scrap rate <span class="ico">⌁</span></div><div class="value">1.6%</div><div class="sub">Production loss · sample</div></div><div class="card"><div class="metric">OTD <span class="ico">⇢</span></div><div class="value">96.2%</div><div class="sub">On-time delivery · sample</div></div></div><div class="sectionhead"><h2>Recommended report library</h2></div><div class="modulegrid" id="reportModules"></div></section>
+  <section id="ai" class="hidden"><div class="eyebrow">SKYNEX INTELLIGENCE</div><h1>AI Manufacturing Co-Pilot</h1><p class="sub">A guided workspace for manufacturing analysis and problem-solving.</p><div class="card" style="margin-top:20px"><h3 style="margin-top:0">What would you like to work on?</h3><div class="formgrid"><div class="field full"><label>Describe your manufacturing question</label><textarea id="aiQuestion" placeholder="Example: Analyse recurring bore undersize rejection and suggest a structured 8D investigation…"></textarea></div></div><br><button class="btn primary" onclick="aiHelp()">Generate guidance</button><div id="aiAnswer" style="margin-top:18px;color:#c5d6e9;line-height:1.7"></div><p class="sub" style="margin-top:18px">This demo provides a structured prompt template only. A live AI assistant requires a secured AI service connection and API key.</p></div></section>
+  <section id="settings" class="hidden"><div class="eyebrow">WORKSPACE CONFIGURATION</div><h1>Company Settings</h1><p class="sub">Set up the demo workspace details.</p><div class="card" style="margin-top:20px;max-width:700px"><div class="formgrid"><div class="field"><label>Company name</label><input id="company" placeholder="Your company name"></div><div class="field"><label>Plant / site</label><input id="plant" placeholder="Plant name or location"></div><div class="field"><label>Industry</label><select><option>Discrete manufacturing</option><option>Automotive</option><option>Engineering</option><option>Electronics</option><option>Process manufacturing</option><option>Other</option></select></div><div class="field"><label>Preferred language</label><select><option>English</option><option>हिन्दी</option><option>मराठी</option></select></div></div><br><button class="btn primary" onclick="toast('Workspace details saved in this browser.')">Save settings</button></div></section>
+ </div>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const modules=[
+['Production Planning & Control','🏭','Scheduling, work orders, capacity, routing and shop-floor tracking.'],
+['Quality Management (QMS)','✓','Incoming, in-process, final inspection, NCR and quality alerts.'],
+['SPC & Process Capability','📈','Control charts, Cp, Cpk, Pp, Ppk and process trends.'],
+['8D / CAPA / Problem Solving','🧩','Containment, root cause, corrective action and effectiveness.'],
+['APQP & PPAP','📋','Advanced product quality planning and production part approval.'],
+['FMEA Management','⚠️','Design FMEA, process FMEA, action priority and revisions.'],
+['MSA & Calibration','🎯','Gauge R&R, bias, linearity, stability and calibration schedules.'],
+['Inventory & Warehouse','📦','Stock, bins, traceability, FIFO/FEFO and material movements.'],
+['Procurement & Purchase','🛒','Purchase requests, purchase orders, quotations and spend.'],
+['Supplier Management (SCM)','🤝','Supplier onboarding, scorecards, audits and development.'],
+['Sales & CRM','🌐','Leads, quotations, customer orders and relationship history.'],
+['Customer Service & Complaints','☎️','Complaints, warranty, returns and customer feedback.'],
+['Maintenance & Reliability','🔧','Preventive, predictive, breakdown and spare-parts management.'],
+['Engineering & NPD','🛠️','Drawings, revisions, ECN/ECR, BOM and product development.'],
+['Tool Room & Die Management','⚙️','Tool lifecycle, moulds, dies, fixtures and tool maintenance.'],
+['Production Planning (MRP)','🗓️','Demand, material planning, capacity and dispatch alignment.'],
+['Dispatch & Logistics','🚚','Packing, shipment, delivery tracking and proof of delivery.'],
+['Finance & Costing','💹','Budgets, costing, variance, invoices and profitability.'],
+['Human Resources (HR)','👥','Employee records, attendance, skills, training and appraisal.'],
+['Health, Safety & Environment','🦺','Risk assessments, incidents, permits and environmental controls.'],
+['Document Control (DMS)','📁','SOPs, work instructions, records and revision control.'],
+['Energy & Utilities','⚡','Energy use, compressed air, water and utility performance.'],
+['Production Traceability','🔎','Lot, batch, serial, genealogy and recall readiness.'],
+['Audit & Compliance','🛡️','Internal audits, ISO readiness, findings and action tracking.'],
+['Project & Task Management','🚀','Milestones, owners, risks, deadlines and cross-team actions.'],
+['IT & Cybersecurity','🔐','User access, system assets, backups and security governance.'],
+['Executive Strategy & KPI','🧭','Plant scorecards, business reviews and strategic objectives.']
+];
+let currentModule=null;
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function getRecords(){try{return JSON.parse(localStorage.getItem('skynex_records')||'[]')}catch(e){return []}}
+function setRecords(r){localStorage.setItem('skynex_records',JSON.stringify(r))}
+function showPage(p){document.querySelectorAll('.content>section').forEach(x=>x.classList.add('hidden'));document.getElementById(p).classList.remove('hidden');document.getElementById('crumb').textContent=p==='moduleDetail'?(currentModule?.[0]||'Department'):p[0].toUpperCase()+p.slice(1);document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===p));if(p==='records')renderRecords();if(p==='departments')renderModules()}
+document.querySelectorAll('.nav').forEach(n=>n.onclick=()=>showPage(n.dataset.page));
+function moduleCard(m){return `<div class="module" onclick="openModule(${modules.indexOf(m)})"><div class="mi">${m[1]}</div><b>${m[0]}</b><small>${m[2]}</small></div>`}
+function renderModules(){let q=(document.getElementById('moduleSearch')?.value||'').toLowerCase();document.getElementById('allModules').innerHTML=modules.filter(m=>m.join(' ').toLowerCase().includes(q)).map(moduleCard).join('')}
+function openModule(i){currentModule=modules[i];showPage('moduleDetail');document.getElementById('detailTitle').textContent=currentModule[0];document.getElementById('detailDesc').textContent=currentModule[2];document.getElementById('detailStats').innerHTML=[['Total records',getRecords().filter(r=>r.department===currentModule[0]).length],['Open actions',getRecords().filter(r=>r.department===currentModule[0]&&r.status!=='Completed').length],['Workspace status','Ready']].map((x,i)=>`<div class="card"><div class="metric">${x[0]} <span class="ico">${['▤','◷','✓'][i]}</span></div><div class="value" style="font-size:${i===2?18:26}px">${x[1]}</div></div>`).join('');renderDetailRows()}
+function saveRecord(){let ref=document.getElementById('ref').value.trim(),desc=document.getElementById('desc').value.trim();if(!ref||!desc){toast('Enter a reference ID and description.');return}let r=getRecords();r.unshift({date:new Date().toLocaleString(),department:currentModule[0],ref,type:document.getElementById('rtype').value,desc,owner:document.getElementById('owner').value||'Unassigned',status:document.getElementById('status').value});setRecords(r);['ref','desc','owner'].forEach(id=>document.getElementById(id).value='');renderDetailRows();document.getElementById('detailStats').children[0].querySelector('.value').textContent=r.filter(x=>x.department===currentModule[0]).length;toast('Department record saved on this device.')}
+function renderDetailRows(){let r=getRecords().filter(x=>x.department===currentModule[0]);document.getElementById('detailRows').innerHTML=r.length?r.map(row=>`<tr><td>${esc(row.date)}</td><td>${esc(row.ref)}</td><td>${esc(row.type)}</td><td>${esc(row.desc)}</td><td>${esc(row.owner)}</td><td><span class="badge ${row.status==='Completed'?'':row.status==='On Hold'?'red':'warn'}">${esc(row.status)}</span></td></tr>`).join(''):'<tr><td colspan="6" class="empty">No records yet. Add the first department entry above.</td></tr>'}
+function renderRecords(){let r=getRecords();document.getElementById('recordsRows').innerHTML=r.length?r.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.department)}</td><td>${esc(x.ref)}</td><td>${esc(x.type)}</td><td>${esc(x.desc)}</td><td>${esc(x.owner)}</td><td>${esc(x.status)}</td></tr>`).join(''):'<tr><td colspan="7" class="empty">No saved records on this device yet.</td></tr>'}
+function exportCSV(){let r=getRecords();if(!r.length){toast('There are no records to export yet.');return}let rows=[['Date','Department','Reference','Type','Description','Owner','Status'],...r.map(x=>[x.date,x.department,x.ref,x.type,x.desc,x.owner,x.status])];let csv=rows.map(a=>a.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='SKYNEX-registers.csv';a.click();URL.revokeObjectURL(a.href)}
+function aiHelp(){let q=document.getElementById('aiQuestion').value.trim();if(!q){toast('Enter a question first.');return}document.getElementById('aiAnswer').innerHTML='<b>Suggested investigation structure</b><ol><li>Define the problem using 5W2H and quantify the impact.</li><li>Implement immediate containment and identify affected lots / customers.</li><li>Map the process and verify the measurement system (MSA).</li><li>Use 5 Why and fishbone analysis; validate root causes with evidence.</li><li>Define corrective actions, owners, due dates and risk controls.</li><li>Verify effectiveness with data, update PFMEA / Control Plan and standardise.</li></ol><b>Your question:</b> '+esc(q)+'<br><br><span class="sub">Connect a secured AI service to receive context-aware analysis.</span>'}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
+document.getElementById('homeModules').innerHTML=modules.slice(0,8).map(moduleCard).join('');
+document.getElementById('reportModules').innerHTML=[['Daily Production Report','📊','Shift, line, output and downtime.'],['Quality & Rejection Report','🧪','Defects, PPM, scrap and rework.'],['OEE & Downtime Report','⏱️','Availability, performance and quality.'],['Supplier Scorecard','🏅','Quality, delivery and responsiveness.'],['Maintenance Report','🔩','PM compliance and breakdown trends.'],['Cost & Variance Report','💰','Actual versus standard cost.'],['Safety Dashboard','🦺','Incidents, near misses and actions.'],['Management Review Pack','📑','Cross-functional KPI summary.']].map(m=>`<div class="module"><div class="mi">${m[1]}</div><b>${m[0]}</b><small>${m[2]}</small></div>`).join('');
+
+const demoUsers={
+ admin:{user:'admin',pass:'admin123',role:'admin'},
+ 'Quality Management (QMS)':{user:'quality',pass:'quality123',role:'department'},
+ 'Production Planning & Control':{user:'production',pass:'prod123',role:'department'},
+ 'Procurement & Purchase':{user:'purchase',pass:'purch123',role:'department'},
+ 'Human Resources (HR)':{user:'hr',pass:'hr123',role:'department'},
+ 'Finance & Costing':{user:'finance',pass:'fin123',role:'department'},
+ 'Maintenance & Reliability':{user:'maintenance',pass:'maint123',role:'department'},
+ 'Inventory & Warehouse':{user:'stores',pass:'store123',role:'department'},
+ 'Dispatch & Logistics':{user:'dispatch',pass:'disp123',role:'department'}
+};
+let activeSession=null;
+function doLogin(){
+ const dept=document.getElementById('loginDept').value;
+ const user=document.getElementById('loginUser').value.trim();
+ const pass=document.getElementById('loginPass').value;
+ const expected=demoUsers[dept];
+ if(!expected||user!==expected.user||pass!==expected.pass){document.getElementById('loginError').textContent='Incorrect department, user ID or password.';return}
+ activeSession={dept,user,role:expected.role};
+ document.getElementById('loginGate').style.display='none';
+ document.getElementById('userChip').textContent=(dept==='admin'?'Master Admin':dept)+' · '+user;
+ applyDepartmentAccess();
+ showPage('overview');
+}
+function applyDepartmentAccess(){
+ const admin=activeSession?.role==='admin';
+ document.querySelectorAll('.nav').forEach(n=>{
+   const p=n.dataset.page;
+   n.style.display=(!admin && p==='settings')?'none':'';
+ });
+ const allDeptNav=document.querySelector('.nav[data-page="departments"]');
+ if(allDeptNav) allDeptNav.style.display=admin?'':'none';
+}
+function logout(){
+ activeSession=null;
+ document.getElementById('loginPass').value='';
+ document.getElementById('loginError').textContent='';
+ document.getElementById('loginGate').style.display='flex';
+}
+const originalOpenModule=openModule;
+openModule=function(i){
+ if(!activeSession){logout();return}
+ if(activeSession.role!=='admin' && modules[i][0]!==activeSession.dept){
+   toast('Access denied. You can only open your assigned department.');
+   return;
+ }
+ originalOpenModule(i);
+};
+const originalShowPage=showPage;
+showPage=function(p){
+ if(activeSession && activeSession.role!=='admin' && p==='departments'){
+   toast('Department directory is available to Master Admin only.');
+   return;
+ }
+ originalShowPage(p);
+ if(activeSession && activeSession.role!=='admin' && p==='overview'){
+   document.getElementById('homeModules').innerHTML=moduleCard(modules.find(m=>m[0]===activeSession.dept));
+ }
+};
+
+</script>
+<script>
+document.getElementById('loginPass').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
+</script>
+</body></html>
